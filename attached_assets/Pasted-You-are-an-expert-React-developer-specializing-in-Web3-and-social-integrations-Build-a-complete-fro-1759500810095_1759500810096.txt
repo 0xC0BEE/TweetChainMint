@@ -1,0 +1,23 @@
+You are an expert React developer specializing in Web3 and social integrations. Build a complete frontend for "TweetChain" app on Replit using React 18+ with Vite for fast builds, Tailwind CSS for styling, and TypeScript for type safety. Make it deployable on Replit's hosting—expose on port 3000 with auto-reload.Core Features:Twitter Auth Login: Use @react
+-oauth/twitter or passport-twitter for one-click OAuth login. On success, fetch user handle/profile and redirect to dashboard. Store token securely in localStorage/session. Include a login button on the landing page with Twitter branding.
+Dashboard: Protected route after login. Fetch pending tweets/reminders from backend API (e.g., /api/pending?user=handle) as JSON (fields: tweetId, content, author, timestamp, type: 'save'|'remind', parsedDate if remind). Display as cards in a feed:Show tweet embed via react-twitter-widgets (oEmbed).
+For saves: Button to "Save on Chain" that generates/displays a Solana Blink URL (from backend /api/blink/save?tweetId=ID) as a clickable preview/button. On tap, prompt Phantom wallet connect via @solana
+/wallet-adapter-react-ui and sign the txn (use partialSignTransaction for user-paid fees).
+For reminds: Editable date/time picker (react-datepicker) to refine "remind me in XX" parsing. Button to "Schedule Reminder" with Blink for on-chain timestamp storage.
+Multi-select for batch signing (bundle txns via Solana VersionedTransactions).
+"Saved" section: Query Solana RPC (/api/saved?user=handle) to show confirmed txns with Explorer links and optional NFT metadata (Metaplex viewer).
+Social Elements: Sidebar for following/unfollowing handles (API calls to /api/follow). "Following" tab aggregates their saved tweets via backend query.
+Wallet Integration: Use @solana
+/wallet-adapter-react for Phantom/others. Connect button on dashboard; auto-connect if previously linked. Display balance and estimated fee (~0.000005 SOL).
+Blink Display: Render Blinks as interactive Twitter-style buttons (iframe or custom component parsing the URL for preview). Handle success callbacks to refresh dashboard.
+UX Polish: Loading spinners, error toasts (react-hot-toast), mobile-responsive grid. Tooltips explaining "Sign to save immutably on Solana."
+
+Tech Stack:Dependencies: react-router-dom, @solana
+/web3.js (for txn prep), @solana
+/wallet-adapter-react, react-twitter-widgets, react-datepicker, axios (for API calls), tailwindcss.
+Environment: Use Replit Secrets for BACKEND_URL (e.g., your Bolt deploy).
+Structure: src/components (Login, Dashboard, TweetCard, WalletConnect), src/pages (Home, Protected), src/hooks (useAuth, useWallet), App.tsx with routing.
+Testing: Include a mock API endpoint simulator in dev mode.
+
+Generate full code: package.json, vite.config.ts, src/App.tsx, all components/hooks, tailwind.config.js, and README.md with setup (npm install, env vars). Explain integrations inline. Keep it modular for easy backend hookup.
+
