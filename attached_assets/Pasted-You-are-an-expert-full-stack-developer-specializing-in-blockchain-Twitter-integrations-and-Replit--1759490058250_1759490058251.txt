@@ -1,0 +1,34 @@
+You are an expert full-stack developer specializing in blockchain, Twitter integrations, and Replit deployments. Build a complete Twitter (X) bot and web app called "TweetChain" on Replit using Node.js for the backend and React for the frontend. Make it deployable directly on Replit with environment variables for secrets. Focus on an MVP that's production-ready.Core Bot Functionality (Backend):Use Twitter API v2 (via Twit or twitter-api-v2 library) to monitor mentions of the bot account (@TweetChainBot
+) in real-time (webhooks or polling every 30s).
+Parse mentions under any public tweet:If the mention contains "save this tweet": Capture the replying tweet's content, author handle, timestamp, original tweet ID, and URL. Store it on Solana blockchain as a JSON payload in a transaction memo (cheap ~$0.00025) or PDA for queryability. Use @solana
+/web3.js to build/sign/submit the txn—require the user to connect their Solana wallet (e.g., Phantom) via a temporary auth flow in a DM or reply link to pay the fee themselves (no bot subsidy). Optionally, if the mention includes "mint as NFT", mint a simple Solana NFT (using Metaplex JS SDK) linked to the tweet data—again, user pays full fees via their wallet.
+If the mention contains "remind me in XX" (e.g., "remind me in 3 days", "remind me on 2025-10-15 at 2pm"): Parse XX using a library like date-fns or chrono-node to extract relative (days/hours) or absolute (date/time) values. Store the reminder as a pending entry in a SQLite DB (via better-sqlite3) with fields: user handle, tweet ID, reminder timestamp, original message. Use node-cron to schedule: At the due time, tweet a reminder reply to the original tweet or DM the user (if API allows).
+Bot responds to triggers with: For saves/mints, a link to the Solana tx explorer and app dashboard; for reminders, confirmation like "Reminder set for [date/time]".
+Handle errors: Failed wallet connects, invalid dates, rate limits—retry with exponential backoff.
+
+Web App Features (Frontend + Backend):Frontend: React app (create-react-app or Vite) with Tailwind CSS. Host on Replit.
+Login: Twitter OAuth 2.0 (via passport-twitter) to auth users and fetch their handle/profile.
+Dashboard: After login, list user's saved tweets (query Solana RPC via Helius/QuickNode—free tier) by their handle as a key in the on-chain data. Show tweet embeds (Twitter oEmbed), Solana tx links, and NFT metadata if minted.
+Reminders Tab: View/manage scheduled reminders (pull from DB), with edit/cancel options.
+Social: Follow/unfollow Twitter handles; "Following" feed aggregates saved tweets/NFTs from followed users (query Solana by handle). Search/explore by username.
+Wallet Integration: Use @solana
+/wallet-adapter-react for users to connect Phantom/others and sign txns directly in the app for saves/mints—ensures they pay fees.
+Backend: Express.js server for APIs (e.g., /save-tweet endpoint that generates unsigned txn for user to sign). Use Replit's secrets for API keys. Cache queries in SQLite for speed.
+
+Tech Stack & Replit Setup:Backend: Node.js 20+, Express, twitter-api-v2, @solana
+/web3.js, @metaplex
+-foundation/js (for NFTs), date-fns (date parsing), node-cron (scheduling), better-sqlite3 (DB).
+Frontend: React 18+, @solana
+/wallet-adapter-react, react-twitter-embed.
+Solana: Devnet for testing (mainnet prod). Use public RPC or Helius key.
+Security: Validate inputs, secure OAuth, rate-limit endpoints. All on-chain data public.
+Edge Cases: Tweet limits (truncate if >1000 chars for memo), non-UTC times, wallet rejects.
+
+Replit Deliverables:Full project structure: /backend (server.js, package.json), /frontend (src/App.js, etc.), /shared (utils).
+Run instructions: npm install in backend/frontend, set .env (TWITTER_API_KEY, SOLANA_RPC_URL, etc.), node server.js for backend, npm start for frontend.
+Deployment: Use Replit's built-in hosting—autostart backend, expose frontend on port 3000.
+Test Script: Mock a mention and simulate save/remind flows.
+Bonus: Add a simple CLI in Replit console for manual testing txns.
+
+Generate the complete code files, package.json with dependencies, .env.example, and a README.md with setup steps. Explain key parts inline. Keep it modular for easy iteration.
+
